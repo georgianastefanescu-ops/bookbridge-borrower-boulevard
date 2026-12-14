@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Sign-in uses Lovable Auth (managed accounts, hosted pages); never call supabase.auth. Why: Lovable Auth owns identity on this project.
+- Each signed-in user gets a `profiles` row from the session hook in src/integrations/auth/auth.server.ts. Why: the readers list is built from profiles.
+- Library data (books, loans, profiles) is read in the browser through the Cloud client with React Query (src/lib/library.ts); RLS limits loan writes to the owner. Why: queries must carry the signed-in user's token.
+- UI copy is Romanian. Why: the app's audience is Romanian.

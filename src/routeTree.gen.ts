@@ -10,33 +10,80 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ImprumutaRouteImport } from './routes/imprumuta'
+import { Route as CititoriIndexRouteImport } from './routes/cititori/index'
+import { Route as CititoriUserIdRouteImport } from './routes/cititori/$userId'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ImprumutaRoute = ImprumutaRouteImport.update({
+  id: '/imprumuta',
+  path: '/imprumuta',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CititoriIndexRoute = CititoriIndexRouteImport.update({
+  id: '/cititori/',
+  path: '/cititori/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CititoriUserIdRoute = CititoriUserIdRouteImport.update({
+  id: '/cititori/$userId',
+  path: '/cititori/$userId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
+  id: '/api/auth/$',
+  path: '/api/auth/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/imprumuta': typeof ImprumutaRoute
+  '/cititori/$userId': typeof CititoriUserIdRoute
+  '/cititori/': typeof CititoriIndexRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/imprumuta': typeof ImprumutaRoute
+  '/cititori/$userId': typeof CititoriUserIdRoute
+  '/cititori': typeof CititoriIndexRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/imprumuta': typeof ImprumutaRoute
+  '/cititori/$userId': typeof CititoriUserIdRoute
+  '/cititori/': typeof CititoriIndexRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    '/' | '/imprumuta' | '/cititori/$userId' | '/cititori/' | '/api/auth/$'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/imprumuta' | '/cititori/$userId' | '/cititori' | '/api/auth/$'
+  id:
+    | '__root__'
+    | '/'
+    | '/imprumuta'
+    | '/cititori/$userId'
+    | '/cititori/'
+    | '/api/auth/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ImprumutaRoute: typeof ImprumutaRoute
+  CititoriUserIdRoute: typeof CititoriUserIdRoute
+  CititoriIndexRoute: typeof CititoriIndexRoute
+  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +95,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/imprumuta': {
+      id: '/imprumuta'
+      path: '/imprumuta'
+      fullPath: '/imprumuta'
+      preLoaderRoute: typeof ImprumutaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cititori/': {
+      id: '/cititori/'
+      path: '/cititori'
+      fullPath: '/cititori/'
+      preLoaderRoute: typeof CititoriIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cititori/$userId': {
+      id: '/cititori/$userId'
+      path: '/cititori/$userId'
+      fullPath: '/cititori/$userId'
+      preLoaderRoute: typeof CititoriUserIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ImprumutaRoute: ImprumutaRoute,
+  CititoriUserIdRoute: CititoriUserIdRoute,
+  CititoriIndexRoute: CititoriIndexRoute,
+  ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
