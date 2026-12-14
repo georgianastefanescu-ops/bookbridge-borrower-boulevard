@@ -1,6 +1,8 @@
 import { useRouter } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { lovable } from "@/integrations/lovable-client";
+import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 
 export function SignInButtons({ size = "default" }: { size?: "default" | "lg" }) {
@@ -36,8 +38,18 @@ export function SignInButtons({ size = "default" }: { size?: "default" | "lg" })
 export function UserMenu() {
   const router = useRouter();
   const { data: session } = lovable.auth.useSession();
+  const { data: profile } = useQuery({
+    queryKey: ["reader-name", session?.user.id],
+    enabled: !!session,
+    queryFn: async () => {
+      if (!session) return null;
+      const { data, error } = await supabase.from("profiles").select("display_name").eq("user_id", session.user.id).maybeSingle();
+      if (error) throw error;
+      return data;
+    },
+  });
   if (!session) return <SignInButtons />;
-  const label = session.user.name ?? session.user.email ?? "Cititor";
+  const label = profile?.display_name ?? session.user.name ?? session.user.email ?? "Cititor";
   return (
     <div className="flex items-center gap-2">
       <span className="hidden max-w-40 truncate text-sm text-muted-foreground md:inline">{label}</span>
