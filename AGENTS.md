@@ -35,3 +35,8 @@ use the editor.
 - Library data (books, loans, profiles) is read in the browser through the Cloud client with React Query (src/lib/library.ts); RLS limits loan writes to the owner. Why: queries must carry the signed-in user's token.
 - UI copy is Romanian. Why: the app's audience is Romanian.
 - The header prefers the signed-in reader's profiles.display_name over the identity name. Why: reader names must match the library list and detail pages.
+- Primary BiblioFlow routes are /borrow, /users, /users/$userId and /auth; Romanian legacy routes redirect to them. Why: existing links must continue to open the same records.
+- Keep book metadata in books and loan ownership/dates in loans; derive display status with lib/loan-status.ts. Why: normalized data avoids conflicting titles and stale overdue statuses.
+- The in-app auth page collects email only; credentials remain on Lovable Auth hosted pages. Why: the managed identity provider owns credential verification.
+- Reuse lib/page-meta.ts for new page metadata. Why: the brand and share descriptions stay consistent.
+- Validate borrow-form dates with lib/loan-schema.ts. Why: the UI and tests must share the same date-order rule.

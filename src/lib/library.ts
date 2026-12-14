@@ -15,13 +15,13 @@ export const readersQuery = queryOptions({
   queryFn: async () => {
     const [p, l] = await Promise.all([
       supabase.from("profiles").select("user_id, display_name, email, created_at").order("display_name"),
-      supabase.from("loans").select("user_id, returned_at"),
+      supabase.from("loans").select("user_id, returned_at, books(title)"),
     ]);
     if (p.error) throw p.error;
     if (l.error) throw l.error;
     return p.data.map((r) => {
       const mine = l.data.filter((x) => x.user_id === r.user_id);
-      return { ...r, total: mine.length, active: mine.filter((x) => !x.returned_at).length };
+      return { ...r, total: mine.length, active: mine.filter((x) => !x.returned_at).length, titles: mine.map((x) => x.books?.title).filter((title): title is string => !!title) };
     });
   },
 });

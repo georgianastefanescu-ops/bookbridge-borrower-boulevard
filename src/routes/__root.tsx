@@ -31,16 +31,16 @@ function NotFoundComponent() {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
+        <h2 className="mt-4 text-xl font-semibold text-foreground">Pagina nu a fost găsită</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+          Pagina căutată nu există sau a fost mutată.
         </p>
         <div className="mt-6">
           <Link
             to="/"
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Go home
+            Înapoi acasă
           </Link>
         </div>
       </div>
@@ -59,10 +59,10 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
+          Pagina nu a putut fi încărcată
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
+          A apărut o problemă. Încearcă din nou sau revino la pagina principală.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
@@ -72,13 +72,13 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
             }}
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Try again
+            Încearcă din nou
           </button>
           <a
             href="/"
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
-            Go home
+            Înapoi acasă
           </a>
         </div>
       </div>
@@ -101,10 +101,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Raftul — bibliotecă de împrumut" },
+      { title: "BiblioFlow — biblioteca ta, organizată" },
       { name: "description", content: "Împrumută cărți din biblioteca comunității și vezi cine ce citește." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Raftul — bibliotecă de împrumut" },
+      { property: "og:title", content: "BiblioFlow — biblioteca ta, organizată" },
       { property: "og:description", content: "Împrumută cărți din biblioteca comunității și vezi cine ce citește." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -116,7 +116,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
   }),
@@ -147,21 +147,22 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <AuthSessionProvider client={lovable.auth} session={session}>
         <div className="min-h-screen">
-          <header className="border-b bg-card/70 backdrop-blur">
-            <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-4">
-              <Link to="/" className="font-display text-2xl font-bold text-primary">Raftul</Link>
-              <nav className="flex gap-1 text-sm font-medium">
-                {([["/", "Acasă"], ["/imprumuta", "Împrumută"], ["/cititori", "Cititori"]] as const).map(([to, label]) => (
+          <header className="sticky top-0 z-40 border-b bg-card/95 backdrop-blur">
+            <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-4 lg:flex lg:justify-between lg:px-6">
+              <Link to="/" className="min-w-0 text-2xl font-extrabold tracking-tight text-primary">Biblio<span className="text-foreground">Flow</span></Link>
+              <nav aria-label="Navigare principală" className="col-span-2 row-start-2 flex flex-wrap gap-1 text-xs font-medium sm:text-sm lg:row-auto">
+                {([["/", "Acasă"], ["/borrow", "Împrumută o carte"], ["/users", "Utilizatori & Împrumuturi"], ["/auth", "Cont"]] as const).map(([to, label]) => (
                   <Link key={to} to={to} activeOptions={{ exact: true }} className="rounded-md px-3 py-2 text-muted-foreground hover:bg-accent hover:text-foreground" activeProps={{ className: "bg-accent text-foreground" }}>{label}</Link>
                 ))}
               </nav>
               <UserMenu />
             </div>
           </header>
-          <main className="mx-auto max-w-6xl px-6 py-10">
+          <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
             {/* Required: nested routes render here. */}
             <Outlet />
           </main>
+          <footer className="mx-auto flex max-w-6xl flex-wrap justify-between gap-3 border-t px-6 py-6 text-xs text-muted-foreground"><span>BiblioFlow · Mai puțină evidență. Mai multă lectură.</span><span>Biblioteca comunității tale</span></footer>
         </div>
         <Toaster />
       </AuthSessionProvider>

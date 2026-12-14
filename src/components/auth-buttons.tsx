@@ -1,4 +1,4 @@
-import { useRouter } from "@tanstack/react-router";
+import { Link, useRouter } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { lovable } from "@/integrations/lovable-client";
@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 
 export function SignInButtons({ size = "default" }: { size?: "default" | "lg" }) {
   const router = useRouter();
-  const opts = { callbackURL: "/", errorCallbackURL: "/", locale: "ro" };
+  const opts = { callbackURL: "/users", errorCallbackURL: "/auth", locale: "ro" };
   return (
     <div className="flex flex-wrap gap-2">
       <Button
@@ -48,7 +48,7 @@ export function UserMenu() {
       return data;
     },
   });
-  if (!session) return <SignInButtons />;
+  if (!session) return <Button size="sm" asChild><Link to="/auth">Autentificare</Link></Button>;
   const label = profile?.display_name ?? session.user.name ?? session.user.email ?? "Cititor";
   return (
     <div className="flex items-center gap-2">

@@ -10,14 +10,28 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as BorrowRouteImport } from './routes/borrow'
 import { Route as ImprumutaRouteImport } from './routes/imprumuta'
 import { Route as CititoriIndexRouteImport } from './routes/cititori/index'
 import { Route as CititoriUserIdRouteImport } from './routes/cititori/$userId'
+import { Route as UsersIndexRouteImport } from './routes/users/index'
+import { Route as UsersUserIdRouteImport } from './routes/users/$userId'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BorrowRoute = BorrowRouteImport.update({
+  id: '/borrow',
+  path: '/borrow',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ImprumutaRoute = ImprumutaRouteImport.update({
@@ -35,6 +49,16 @@ const CititoriUserIdRoute = CititoriUserIdRouteImport.update({
   path: '/cititori/$userId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UsersIndexRoute = UsersIndexRouteImport.update({
+  id: '/users/',
+  path: '/users/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UsersUserIdRoute = UsersUserIdRouteImport.update({
+  id: '/users/$userId',
+  path: '/users/$userId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
@@ -43,46 +67,83 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/borrow': typeof BorrowRoute
   '/imprumuta': typeof ImprumutaRoute
   '/cititori/$userId': typeof CititoriUserIdRoute
+  '/users/$userId': typeof UsersUserIdRoute
   '/cititori/': typeof CititoriIndexRoute
+  '/users/': typeof UsersIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/borrow': typeof BorrowRoute
   '/imprumuta': typeof ImprumutaRoute
   '/cititori/$userId': typeof CititoriUserIdRoute
+  '/users/$userId': typeof UsersUserIdRoute
   '/cititori': typeof CititoriIndexRoute
+  '/users': typeof UsersIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/borrow': typeof BorrowRoute
   '/imprumuta': typeof ImprumutaRoute
   '/cititori/$userId': typeof CititoriUserIdRoute
+  '/users/$userId': typeof UsersUserIdRoute
   '/cititori/': typeof CititoriIndexRoute
+  '/users/': typeof UsersIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/imprumuta' | '/cititori/$userId' | '/cititori/' | '/api/auth/$'
+    | '/'
+    | '/auth'
+    | '/borrow'
+    | '/imprumuta'
+    | '/cititori/$userId'
+    | '/users/$userId'
+    | '/cititori/'
+    | '/users/'
+    | '/api/auth/$'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/imprumuta' | '/cititori/$userId' | '/cititori' | '/api/auth/$'
+  to:
+    | '/'
+    | '/auth'
+    | '/borrow'
+    | '/imprumuta'
+    | '/cititori/$userId'
+    | '/users/$userId'
+    | '/cititori'
+    | '/users'
+    | '/api/auth/$'
   id:
     | '__root__'
     | '/'
+    | '/auth'
+    | '/borrow'
     | '/imprumuta'
     | '/cititori/$userId'
+    | '/users/$userId'
     | '/cititori/'
+    | '/users/'
     | '/api/auth/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthRoute: typeof AuthRoute
+  BorrowRoute: typeof BorrowRoute
   ImprumutaRoute: typeof ImprumutaRoute
   CititoriUserIdRoute: typeof CititoriUserIdRoute
+  UsersUserIdRoute: typeof UsersUserIdRoute
   CititoriIndexRoute: typeof CititoriIndexRoute
+  UsersIndexRoute: typeof UsersIndexRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
@@ -93,6 +154,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/borrow': {
+      id: '/borrow'
+      path: '/borrow'
+      fullPath: '/borrow'
+      preLoaderRoute: typeof BorrowRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/imprumuta': {
@@ -116,6 +191,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CititoriUserIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/users/': {
+      id: '/users/'
+      path: '/users'
+      fullPath: '/users/'
+      preLoaderRoute: typeof UsersIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/users/$userId': {
+      id: '/users/$userId'
+      path: '/users/$userId'
+      fullPath: '/users/$userId'
+      preLoaderRoute: typeof UsersUserIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/auth/$': {
       id: '/api/auth/$'
       path: '/api/auth/$'
@@ -128,9 +217,13 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthRoute: AuthRoute,
+  BorrowRoute: BorrowRoute,
   ImprumutaRoute: ImprumutaRoute,
   CititoriUserIdRoute: CititoriUserIdRoute,
+  UsersUserIdRoute: UsersUserIdRoute,
   CititoriIndexRoute: CititoriIndexRoute,
+  UsersIndexRoute: UsersIndexRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport

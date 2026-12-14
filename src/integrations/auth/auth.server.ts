@@ -11,7 +11,7 @@ export function getAuth(): AuthServer {
     instance = createAuthServer({
       setup: AUTH_SETUP,
       trustRequestOrigin: true,
-      errorURL: "/",
+      errorURL: "/auth",
       hooks: {
         session: {
           create: {
